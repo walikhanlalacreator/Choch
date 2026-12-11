@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "Gold CHoCH Detector",
+    "slug": "gold-choch-detector",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "myapp",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/favicon.png",
+      "backgroundColor": "#0B0E13"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      "expo-web-browser",
+      [
+        "expo-notifications",
+        {
+          "color": "#6366F1"
+        }
+      ],
+      "expo-status-bar"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "backgroundColor": "#0B0E13",
+    "primaryColor": "#6366F1",
+    "android": {
+      "package": "com.anonymous.goldchochdetector"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+# Render Blueprint for the AI copilot backend.
+#
+# This file does NOT deploy anything by itself. It describes the service so
+# that, when you connect this repository to Render and approve the plan, the
+# free-tier web service is created with the right settings.
+#
+# Free tier (as of this audit): $0/month, one free web service, spins down
+# after ~15 minutes of inactivity (cold start ~30–60s), 750 instance-hours per
+# month, HTTPS on the onrender.com subdomain is included. See the deploy guide
+# for the current limits.
+services:
+  - type: web
+    name: gold-copilot-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: REQUIRE_HTTPS
+        value: "1"
+      # The web preview origin(s) allowed to call the API. The native app
+      # sends no Origin header, so it is always allowed. Set this to your
+      # preview host(s), comma separated, or "*" to allow any origin.
+      - key: ALLOWED_ORIGINS
+        value: "*"
+      - key: RATE_LIMIT_AI
+        value: "30"
+      - key: RATE_LIMIT_DATA
+        value: "240"
+      - key: RATE_LIMIT_STREAM
+        value: "30"
+      # Secrets — entered in the Render dashboard, never committed.
+      - key: AI_API_KEY
+        sync: false
+      - key: AI_BASE_URL
+        value: https://api.openai.com/v1
+      - key: AI_MODEL
+        value: gpt-4o-mini

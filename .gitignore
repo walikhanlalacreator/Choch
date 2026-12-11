@@ -1,35 +1,43 @@
-# Gradle files
-.gradle/
-build/
-.kotlin/
+# dependencies
+node_modules/
+package-lock.json
 
-# Local configuration file (sdk path, etc)
-local.properties
+# expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
 
-# Log/OS Files
-*.log
-
-# Android Studio generated files and folders
-captures/
-.externalNativeBuild/
-.cxx/
-*.aab
-*.apk
-output-metadata.json
-
-# IntelliJ
-*.iml
-.idea/
-misc.xml
-deploymentTargetDropDown.xml
-render.experimental.xml
-
-# Keystore files
+# native
+*.orig.*
 *.jks
-*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
 
-# Google Services (e.g. APIs or Firebase)
-google-services.json
+# metro
+.metro-health-check*
 
-# Android Profiling
-*.hprof
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+bun-debug.*
+bun-error.*
+
+# macos
+.DS_Store
+*.pem
+
+# local env files
+.env*.local
+.env
+
+# typescript
+*.tsbuildinfo
+
+.ideavo-attachments
+.ideavo/project
+
+*.log
